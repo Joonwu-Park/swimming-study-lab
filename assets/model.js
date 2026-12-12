@@ -18,7 +18,7 @@
   const roots=[freestyle,{id:'drills',title:'드릴 사전',type:'folder',number:'1',path:'drills',children:Object.values(drills)},{id:'track',title:'현재 교정 중인 자세',type:'page',number:'2',path:'current'},{id:'logs',title:'수영 일지 및 복기',type:'page',number:'3',path:'journal'}];
   const nodes=[];function walk(a){a.forEach(n=>{nodes.push(n);if(n.children)walk(n.children)})}walk(roots);
   const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
-  const initial=()=>({track:[],done:[],logs:[],notes:{},opened:[],view:'home',sidebarWidth:300,collapsed:false,mobileCollapsed:true});
+  const initial=()=>({track:[],done:[],logs:[],notes:{},opened:[],disclosures:[],view:'home',lastProblem:null,sidebarWidth:300,collapsed:false,mobileCollapsed:true});
   const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
   function validState(s){
     return object(s)&&['track','done','logs'].every(k=>Array.isArray(s[k]))&&s.track.every(x=>typeof x==='string')&&s.done.every(x=>typeof x==='string')&&s.logs.every(l=>object(l)&&typeof l.id==='string'&&['date','obs','hyp','practice','result'].every(k=>typeof l[k]==='string'))&&(!s.opened||Array.isArray(s.opened)&&s.opened.every(x=>typeof x==='string'))&&(!s.notes||object(s.notes)&&Object.entries(s.notes).every(([k,v])=>byId[k]?.type==='problem'&&typeof v==='string'));
@@ -32,10 +32,10 @@
       if(cat)return freestyle.children[+cat[1]]?.id;
       if(sub)return freestyle.children[+sub[1]]?.children[+sub[2]]?.id;
       return id;
-    }).filter(id=>byId[id]?.children);
+    }).filter(id=>Object.hasOwn(byId,id));
     // The old renderer had no outer freestyle folder. Open it when any migrated child is open.
-    if(migratedOpened.some(id=>id.startsWith('folder:freestyle/')))migratedOpened.push(freestyle.id);
-    const d=initial();return {...d,track:[...new Set(s.track.filter(isProblem))],done:[...new Set(s.done.filter(isProblem))],logs:s.logs.map(l=>Object.fromEntries(['id','date','obs','hyp','practice','result'].map(k=>[k,l[k]]))),notes:{...(s.notes||{})},opened:[...new Set(migratedOpened)],view:migratedView==='home'||byId[migratedView]?migratedView:'home',sidebarWidth:Number.isFinite(s.sidebarWidth)?Math.max(200,Math.min(500,s.sidebarWidth)):d.sidebarWidth,collapsed:s.collapsed===true,mobileCollapsed:s.mobileCollapsed!==false};
+    if((s.opened||[]).some(id=>/^(cat-|sub-)/.test(id)))migratedOpened.push(freestyle.id);
+    const d=initial();return {...d,track:[...new Set(s.track.filter(isProblem))],done:[...new Set(s.done.filter(isProblem))],logs:s.logs.map(l=>Object.fromEntries(['id','date','obs','hyp','practice','result'].map(k=>[k,l[k]]))),notes:{...(s.notes||{})},opened:[...new Set(migratedOpened)],disclosures:Array.isArray(s.disclosures)?s.disclosures.filter(x=>typeof x==='string'&&x.length<200):[],view:migratedView==='home'||Object.hasOwn(byId,migratedView)?migratedView:'home',lastProblem:isProblem(s.lastProblem)?s.lastProblem:isProblem(migratedView)?migratedView:null,sidebarWidth:Number.isFinite(s.sidebarWidth)?Math.max(200,Math.min(500,s.sidebarWidth)):d.sidebarWidth,collapsed:s.collapsed===true,mobileCollapsed:s.mobileCollapsed!==false};
   }
   function merge(a,b){
     const x=normalize(b),ids=new Set(a.logs.map(l=>l.id));

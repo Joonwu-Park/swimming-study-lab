@@ -7,6 +7,6 @@
 <h1>모바일 레이아웃 브라우저 검증</h1>
 <p>실제 배포 사이트를 지정한 CSS viewport 너비로 엽니다. 기기 기능을 에뮬레이션하지 않습니다.</p>
 <button data-width="390">390px</button><button data-width="320">320px</button><button data-width="768">768px</button>
-<iframe id="preview" title="모바일 사이트" src="../" width="390" height="844"></iframe>
+<iframe id="preview" title="모바일 사이트" src="../?qa=redesign-mobile" width="390" height="844"></iframe>
 <script>document.querySelectorAll('[data-width]').forEach(b=>b.onclick=()=>document.getElementById('preview').width=b.dataset.width);</script>
 </html>
