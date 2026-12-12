@@ -26,7 +26,16 @@
   const isProblem=id=>byId[id]?.type==='problem';
   function normalize(s){
     if(!validState(s))throw Error('이 Study Lab의 올바른 백업이 아닙니다.');
-    const d=initial();return {...d,track:[...new Set(s.track.filter(isProblem))],done:[...new Set(s.done.filter(isProblem))],logs:s.logs.map(l=>Object.fromEntries(['id','date','obs','hyp','practice','result'].map(k=>[k,l[k]]))),notes:{...(s.notes||{})},opened:(s.opened||[]).filter(id=>byId[id]?.children),view:s.view==='home'||byId[s.view]?s.view:'home',sidebarWidth:Number.isFinite(s.sidebarWidth)?Math.max(200,Math.min(500,s.sidebarWidth)):d.sidebarWidth,collapsed:s.collapsed===true,mobileCollapsed:s.mobileCollapsed!==false};
+    const migratedView=typeof s.view==='string'&&s.view.startsWith('d:')?s.view.slice(2):s.view;
+    const migratedOpened=(s.opened||[]).map(id=>{
+      const cat=/^cat-(\d+)$/.exec(id),sub=/^sub-(\d+)-(\d+)$/.exec(id);
+      if(cat)return freestyle.children[+cat[1]]?.id;
+      if(sub)return freestyle.children[+sub[1]]?.children[+sub[2]]?.id;
+      return id;
+    }).filter(id=>byId[id]?.children);
+    // The old renderer had no outer freestyle folder. Open it when any migrated child is open.
+    if(migratedOpened.some(id=>id.startsWith('folder:freestyle/')))migratedOpened.push(freestyle.id);
+    const d=initial();return {...d,track:[...new Set(s.track.filter(isProblem))],done:[...new Set(s.done.filter(isProblem))],logs:s.logs.map(l=>Object.fromEntries(['id','date','obs','hyp','practice','result'].map(k=>[k,l[k]]))),notes:{...(s.notes||{})},opened:[...new Set(migratedOpened)],view:migratedView==='home'||byId[migratedView]?migratedView:'home',sidebarWidth:Number.isFinite(s.sidebarWidth)?Math.max(200,Math.min(500,s.sidebarWidth)):d.sidebarWidth,collapsed:s.collapsed===true,mobileCollapsed:s.mobileCollapsed!==false};
   }
   function merge(a,b){
     const x=normalize(b),ids=new Set(a.logs.map(l=>l.id));

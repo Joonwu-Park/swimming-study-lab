@@ -20,3 +20,7 @@ test('backup merge preserves existing notes and journal entries on collision',()
   a.logs=[log];a.notes['2-0-0']='existing';b.logs=[{...log,obs:'imported'},{...log,id:'new'}];b.notes['2-0-0']='imported';b.done=['2-0-0'];
   const merged=M.merge(a,b);assert.equal(merged.logs.length,2);assert.equal(merged.logs[0].obs,'existing');assert.equal(merged.notes['2-0-0'],'existing');assert.equal(merged.done[0],'2-0-0');
 });
+test('original v1 drill position and folder states migrate without changing problem IDs',()=>{
+  const s=M.initial();s.view='d:spear';s.opened=['cat-2','sub-2-0'];s.done=['2-0-0'];
+  const n=M.normalize(s);assert.equal(n.view,'spear');assert.ok(n.opened.includes('folder:freestyle/stroke/entry'));assert.ok(n.opened.includes('folder:freestyle'));assert.equal(n.done[0],'2-0-0');
+});

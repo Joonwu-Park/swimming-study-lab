@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swimming Study Lab · Responsive test</title>
+<style>body{font:15px system-ui;background:#e9eef3;color:#172b3c;margin:20px}iframe{display:block;border:1px solid #aab9c6;max-width:100%;background:white}button{padding:10px;margin:0 6px 12px 0}h1{font-size:22px}</style>
+<h1>모바일 레이아웃 브라우저 검증</h1>
+<p>실제 배포 사이트를 지정한 CSS viewport 너비로 엽니다. 기기 기능을 에뮬레이션하지 않습니다.</p>
+<button data-width="390">390px</button><button data-width="320">320px</button><button data-width="768">768px</button>
+<iframe id="preview" title="모바일 사이트" src="../" width="390" height="844"></iframe>
+<script>document.querySelectorAll('[data-width]').forEach(b=>b.onclick=()=>document.getElementById('preview').width=b.dataset.width);</script>
+</html>
