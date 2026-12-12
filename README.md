@@ -69,6 +69,6 @@ GitHub Pages: `main` 브랜치의 `/(root)`에서 배포합니다. 빌드 도구
 
 - SVG를 수정한 뒤 `python3 scripts/build-visuals.py`를 실행합니다.
 - `node scripts/build.cjs`로 기존 74개 경로의 진입 HTML을 갱신합니다. 주소·ID는 변경하지 않습니다.
-- `tests/responsive.html`은 실제 사이트를 320/390/768px iframe으로 검증합니다. `?qa=redesign-mobile` 전용 저장 키로 실제 개인 기록을 건드리지 않습니다.
+- `tests/responsive.html`은 실제 사이트를 320/390/768px iframe으로 검증합니다. `?qa=redesign-mobile-v2` 전용 저장 키로 실제 개인 기록을 건드리지 않습니다.
 - 개발 검증은 사이트 주소 뒤에 `?qa=<테스트명>`을 붙여 진행합니다. 이때 모든 내부 상세 링크가 테스트 문맥을 유지하고, `:qa:<테스트명>`이 붙은 별도 키를 사용합니다. 일반 접속의 기존 저장 키는 바뀌지 않습니다.
 - 테스트 스크린샷·실행 결과와 구현 범위는 `docs/REDESIGN-REPORT.md`에 기록합니다.
