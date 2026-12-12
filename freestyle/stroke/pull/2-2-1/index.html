@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="문제 자세에서 원인을 확인하고 교정 드릴로 연결하는 Swimming Study Lab">
+  <meta name="theme-color" content="#12304d">
+  <title>Swimming Study Lab</title>
+  <base href="/swimming-study-lab/">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/swimming.css">
+  <script defer src="./assets/content.js"></script>
+  <script defer src="./assets/checks.js"></script>
+  <script defer src="./assets/model.js"></script>
+  <script defer src="./assets/sidebar.js"></script>
+  <script defer src="./assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo" aria-hidden="true">≈</div><div><strong>Study Lab</strong><small>SWIMMING</small></div></div>
+    <button id="sidebar-toggle" class="icon-btn" aria-label="목차 접기" aria-controls="sidebar" aria-expanded="true">☰</button>
+    <div class="top-spacer"></div><div class="top-progress" id="top-count"></div>
+    <button class="primary" id="resume">이어서 교정</button>
+  </header>
+  <div class="workspace" id="workspace">
+    <aside id="sidebar" aria-label="수영 학습 목차"><div class="sidebar-content">
+      <div class="eyebrow">TECHNIQUE DEBUGGING</div><h2>Swimming Study Lab</h2>
+      <p class="muted side-description">증상에서 출발해, 물속에서 검증하기.</p>
+      <section class="progress-card"><div class="progress-heading"><strong>교정 검증</strong><strong id="sidebar-percent"></strong></div><div class="progress-track" id="progress-track" role="progressbar" aria-label="교정 진행률" aria-valuemin="0" aria-valuemax="100"><div id="progress-fill"></div></div><p id="sidebar-count"></p></section>
+      <label class="field" for="search">문제 자세 · 드릴 검색</label><input type="search" id="search" placeholder="예: 캐치, 롤링, 스컬링">
+      <div class="filters"><button id="filter-all" class="active" aria-pressed="true">전체</button><button id="filter-incomplete" aria-pressed="false">미완료</button></div>
+      <div class="tree-bulk"><button id="expand-all">전체 펼치기</button><button id="collapse-all">전체 접기</button></div>
+      <nav id="tree" aria-label="자세 교정과 학습 관리"></nav>
+      <div class="side-footer"><p>일지·메모·진도는 이 브라우저에만 저장됩니다.</p><div class="data-actions"><button id="export">JSON 내보내기</button><button id="import">가져오기</button></div><input type="file" id="import-file" accept=".json,application/json" hidden><div id="save-status" role="status">자동 저장 준비 완료</div></div>
+    </div></aside>
+    <div id="resize-handle" role="separator" aria-label="목차 너비 조절" aria-orientation="vertical" tabindex="0" aria-valuemin="0" aria-valuemax="500" aria-valuenow="300"><span></span></div>
+    <button id="backdrop" aria-label="목차 닫기" hidden></button>
+    <main id="main" tabindex="-1"><div class="content-wrap" id="content"></div></main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>이 Study Lab의 탐색과 개인 기록 저장에는 JavaScript가 필요합니다.</noscript>
+</body>
+</html>
