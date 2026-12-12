@@ -14,10 +14,10 @@
   function toast(message){clearTimeout(timer);$('toast').textContent=message;$('toast').classList.add('show');timer=setTimeout(()=>$('toast').classList.remove('show'),4200);}
   function save(){state.opened=[...opened];state.disclosures=[...disclosures];if(storageProtected){$('save-status').textContent=startupMessage;return;}try{localStorage.setItem(KEY,JSON.stringify(state));$('save-status').textContent='자동 저장 완료';}catch{$('save-status').textContent='저장 실패 · JSON으로 백업하세요';}}
   const sidebar=window.setupSidebar({state,save,$,workspace,handle});
-  function matches(n){return [n.title,n.cause,n.goal,n.method,n.feel,n.check,n.verify,...(n.drills||[]).map(id=>M.drills[id].title)].join(' ').toLowerCase().includes(query);}
+  function matches(n){const path=[];let p=n;while(p){path.push(p.title);p=M.nodes.find(a=>a.children?.some(c=>c.id===p.id));}return [...path,n.cause,n.goal,n.method,n.feel,n.check,n.verify,...(n.drills||[]).map(id=>M.drills[id].title)].join(' ').toLowerCase().includes(query);}
   function visible(n){if(n.children)return n.children.some(visible)||!query&&!incomplete;if(n.type==='problem')return (!incomplete||!state.done.includes(n.id))&&matches(n);if(n.type==='drill')return !incomplete&&matches(n);return !query&&!incomplete;}
   const isOpen=id=>query?visible(M.byId[id]):opened.has(id);
-  const V=window.createSwimView({M,state,url,esc,isOpen,isDisclosureOpen:key=>disclosures.has(key),visible,base});
+  const V=window.createSwimView({M,state,url,esc,isOpen,isDisclosureOpen:key=>disclosures.has(key),isActive:id=>view===id,visible,base});
   function updateProgress(){const total=M.problems.length,done=state.done.length,percent=Math.round(done/total*100);$('top-count').textContent=done+' / '+total+' 완료';$('sidebar-count').textContent=done+' / '+total+'개 자세 검증';$('sidebar-percent').textContent=percent+'%';$('progress-fill').style.width=percent+'%';$('progress-track').setAttribute('aria-valuenow',String(percent));}
   function renderSidebar(){ $('tree').innerHTML=`<a class="index-link" href="${url('home')}" data-view="home">⌂ 전체 인덱스</a>${V.tree(M.roots,{compact:true})}`; }
   function renderDocument(){const node=M.byId[view];$('content').innerHTML=(node?V.detail(node):V.home())+'<footer class="main-footer">Swimming Study Lab · 관찰하고, 비교하고, 다시 수영하기</footer>';document.title=(node?node.title+' · ':'')+'Swimming Study Lab';bindForms();updateSearchSummary();}
@@ -48,9 +48,9 @@
   function setFilter(value,repaint=true){incomplete=value;for(const [id,on]of [['filter-all',!value],['filter-incomplete',value]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on));}if(repaint)renderFiltered();}
   function bulk(expand){query='';$('search').value='';opened=expand?new Set(M.nodes.map(n=>n.id)):new Set();if(expand)M.problems.forEach(p=>p.drills.forEach(id=>disclosures.add(p.id+':drill:'+id)));else disclosures.clear();save();render();}
   document.addEventListener('click',e=>{
-    const b=e.target.closest('[data-view],[data-reveal],[data-op],[data-bulk]');if(!b)return;
+    const b=e.target.closest('[data-view],[data-reveal],[data-op],[data-bulk],[data-diagram-position]');if(!b)return;
     if(b.dataset.view){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();e.stopPropagation();navigate(b.dataset.view);return;}
-    e.preventDefault();e.stopPropagation();if(b.dataset.reveal){reveal(b.dataset.reveal);return;}if(b.dataset.bulk){bulk(b.dataset.bulk==='expand');return;}
+    e.preventDefault();e.stopPropagation();if(b.dataset.diagramPosition){const viewport=b.closest('.teaching-figure').querySelector('.diagram-viewport');viewport.scrollTo({left:(viewport.scrollWidth-viewport.clientWidth)*Number(b.dataset.diagramPosition),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});return;}if(b.dataset.reveal){reveal(b.dataset.reveal);return;}if(b.dataset.bulk){bulk(b.dataset.bulk==='expand');return;}
     const {op,id}=b.dataset;
     if(op==='done'||op==='track'){if(M.byId[id]?.type!=='problem')return;state[op]=state[op].includes(id)?state[op].filter(x=>x!==id):[...state[op],id];state.lastProblem=id;save();syncStateControls();return;}
     if(op==='editlog'){const entry=state.logs.find(l=>l.id===id),form=$('content').querySelector('[data-log-form]');if(!entry||!form)return;form.dataset.editId=id;for(const key of ['date','obs','hyp','practice','result'])form.elements.namedItem(key).value=entry[key];form.querySelector('[type=submit]').textContent='수정 저장';form.querySelector('[data-cancel-edit]').hidden=false;form.scrollIntoView({block:'start'});}
