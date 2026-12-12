@@ -26,3 +26,8 @@ test('visual mapping resolves all 33 problems, 26 drills and ten priority drill 
 test('private memo text is escaped in both the index and focus renderer',()=>{
   state.notes['0-0']='<img src=x onerror=alert(1)>';const html=renderer(true).problemBody(M.byId['0-0']);assert.ok(!html.includes('<img src=x'));assert.ok(html.includes('&lt;img src=x'));delete state.notes['0-0'];
 });
+test('entry pages pin scripts and styles to their content hash',()=>{
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const assets=[...html.matchAll(/(?:src|href)="\.\/assets\/([^"?]+)\?v=([a-f0-9]{10})"/g)];assert.ok(assets.length>=9);
+  for(const [,file,hash]of assets)assert.equal(hash,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'assets',file))).digest('hex').slice(0,10));
+});
