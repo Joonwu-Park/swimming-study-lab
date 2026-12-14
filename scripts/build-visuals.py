@@ -59,12 +59,6 @@ def rotation(x,title,angle,hip,bad=False):
     return panel(x,8,title,b,w=246,h=288,bad=bad)
 save('body-rotation','롤링 부족·자연스러운 회전·과도한 회전','몸의 길이축을 바라보는 개념도입니다. 어깨 선과 골반 선은 설명을 위해 위아래로 분리했습니다. 두 부위가 같은 각도로 움직여야 한다는 뜻이 아닙니다.',rotation(8,'롤링 부족',3,2,True)+rotation(267,'자연스러운 회전',32,22)+rotation(526,'과도한 회전',75,60,True)+text(18,326,'어깨·골반 선은 분리 표시 · 각도는 목표 수치가 아닙니다.',16),h=346)
 
-def face(x,label,headY,angle,torso,bad=False):
-    b=water(246,143,270)+f'<ellipse cx="124" cy="213" rx="53" ry="25" fill="#148cae" transform="rotate({torso} 124 213)"/>'
-    b+=f'<g transform="rotate({angle} 124 {headY})"><ellipse cx="124" cy="{headY}" rx="33" ry="38" fill="{SKIN}"/><path d="M92 {headY-12}Q124 {headY-55}156 {headY-12}" fill="#0ba6a5"/><circle cx="110" cy="{headY-2}" r="8" fill="#244d62"/><circle cx="138" cy="{headY-2}" r="8" fill="#244d62"/><path d="M118 {headY-2}h12" stroke="white" stroke-width="2"/></g>'
-    b+=f'<path d="M0 143H246" stroke="#5cbcd7" stroke-width="2" opacity=".8"/>'
-    return panel(x,8,label,b,w=246,h=292,bad=bad)
-save('breathing-goggles','호흡 높이와 회전 비교','정면 개념도입니다. 측면 호흡에서 한쪽 고글이 수면 아래 남는 느낌을 비교합니다. 목과 몸통의 과회전을 강요하지 않습니다.',face(8,'머리를 들어 올림',92,0,5,True)+face(267,'측면 · 원 고글 감각',143,-42,27)+face(526,'몸통이 너무 돌아감',135,-82,78,True)+text(18,329,'수면 높이 — · 고글 하나를 억지로 잠그지 말고 편안하게 호흡',16),h=350)
 pair('recovery-relax','긴장된 회수와 편안한 회수',water()+swimmer('recovery')+text(170,58,'어깨를 으쓱하는지 관찰',16)+arrow(235,141,235,94,BAD),water()+swimmer('recovery')+text(178,57,'손과 팔의 긴장 풀기',16)+arrow(273,76,319,117)+text(130,251,'회전과 함께 자연스럽게 앞으로 회수',15),'리커버리는 개인의 어깨 가동범위 안에서 편안하게 회수합니다. 높은 팔꿈치 각도를 강제하지 않습니다.')
 pair('finish-release','피니시와 자연스러운 회수',water()+swimmer('none')+line('223,150 175,178 116,177',SKIN,12)+arrow(157,190,87,190,BAD)+text(28,80,'끝까지 강하게 밀려고 버팀',16),water()+swimmer('none')+line('223,150 183,169 143,156',SKIN,12)+arrow(144,153,167,108)+text(30,80,'편안한 범위에서 놓고 회수',16)+text(54,250,'팔꿈치를 잠그지 않고 이어가기',15),'피니시 길이를 강제하지 않고 팔과 어깨가 편안하게 회수되는지 비교합니다.')
 
@@ -88,7 +82,8 @@ drill('drill-fist','주먹 자유형',lane_swimmer('catch')+f'<circle cx="472" c
 drill('drill-dog','도기 패들',lane_swimmer('catch')+arrow(463,211,414,211)+arrow(422,239,509,161,dash=True)+text(22,79,'수중에서 짧은 캐치·풀',19)+text(447,79,'팔을 물 밖으로 꺼내지 않기',18),'캐치·풀 → 수중 회수 → 반복 · 머리는 편안한 정렬')
 drill('drill-finger','핑거팁 드래그',lane_swimmer('recovery')+arrow(464,120,506,120)+text(28,78,'손가락만 수면에 가볍게',18)+text(442,70,'어깨가 편안한 범위',19)+f'<circle cx="475" cy="120" r="7" fill="{AQUA}"/>','어깨를 억지로 높이거나 손을 수면에 누르지 않기')
 drill('drill-vertical','버티컬 킥','<rect x="10" y="110" width="744" height="150" fill="#e3f7fc"/><path d="M10 110H754" stroke="#6ec9df" stroke-width="2"/><circle cx="380" cy="85" r="24" fill="'+SKIN+'"/>'+line('380,117 380,178',BLUE,40)+line('373,183 350,216 344,250',SKIN,13)+line('389,183 410,216 416,250',SKIN,13)+arrow(329,210,329,245)+arrow(432,245,432,210)+text(31,65,'몸을 세우고 짧게 교대 킥',20)+text(460,177,'가까운 벽·감독자 확보',18),'깊은 수역에서 감독하에 짧게 · 힘들면 즉시 벽으로 이동',h=340)
-drill('drill-goggle','원 고글 호흡',face(247,'정면에서 보기',143,-42,27)+text(25,96,'들지 않고 옆으로',20)+text(544,152,'한쪽 고글은',19)+text(544,182,'물속에 남는 느낌',19),'수면 높이와 머리 정렬을 비교 · 고글 위치를 억지로 고정하지 않기',h=370)
+exec((Path(__file__).with_name('breathing-visuals.py')).read_text(), globals())
 
 save('coordination-rhythm','킥·회전·팔의 연결','시간순서 개념도입니다. 하나의 보편적 킥 리듬을 강제하지 않습니다.',text(22,40,'내 리듬을 관찰하기',23,BLUE,750)+''.join(text(28,y,t,19)+line(f'170,{y-6} 725,{y-6}','#cce5ee',2) for t,y in [('킥',100),('몸통 회전',170),('팔 동작',240)])+''.join(f'<circle cx="{x}" cy="94" r="10" fill="{AQUA}"/><path d="M{x-22} 164 Q{x} 130 {x+22} 164" fill="none" stroke="{BLUE}" stroke-width="4"/>'+arrow(x-35,234,x+35,234) for x in [255,430,605])+text(26,303,'어느 시점에 리듬이 끊기는지 관찰하고 일반 자유형에서 다시 확인',17),h=328)
 print('Generated',len(list(OUT.glob('*.svg'))),'original teaching SVGs.')
+

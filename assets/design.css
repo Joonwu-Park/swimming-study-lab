@@ -15,6 +15,7 @@ html,body{background:var(--bg);color:var(--ink)}button,a,input,textarea,summary{
 /* Deeply nested lessons keep their reading width on small screens. */
 .document-node.is-current>summary{background:#dff4fa;box-shadow:inset 3px 0 #0aa4b0}
 .diagram-jumps{display:none}
+.teaching-figure[data-visual="breathing-goggles"] .diagram-viewport img,.teaching-figure[data-visual="drill-goggle"] .diagram-viewport img{max-height:none}
 @media(max-width:700px){
   #document-index .node-folder>.document-node>.node-content{padding:3px 0 5px 3px}
   #document-index .node-content>.document-tree{padding-left:3px}

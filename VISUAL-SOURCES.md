@@ -36,6 +36,21 @@
 
 ## 정확성 검토에 참고한 코칭 자료
 
+### 2026-12-14 호흡 그림 수정
+
+이전 그림은 머리와 상체를 떨어뜨린 정면 도식에 회전을 표현하여 목의 연결과 시점이 불분명했고, 입도 생략했습니다. `breathing-goggles.svg`와 `drill-goggle.svg`를 같은 수영장 측면 시점의 몸통·목·머리 및 얼굴 확대도로 교체했습니다. 팔은 연결과 입 주변을 확인하기 위해 생략합니다. 정수리는 진행 방향, 턱과 몸통은 그 뒤쪽입니다.
+
+- 입과 코, 두 고글을 구분합니다. 입은 얼굴 옆의 실제 수면 위 공기에 닿습니다. 멀리 떨어진 수면(점선)과 얼굴 옆 수면(실선)을 구분합니다.
+- 이동하며 생기는 수면의 골은 속도·자세·파도에 따라 다릅니다. 도식의 깊이와 회전 각도는 처방값이 아닙니다. 입이 계속 잠기면 고글 위치를 강제하지 않고 공기를 확보할 수 있는 회전·높이·타이밍을 확인합니다.
+- 머리를 더 돌렸다는 사실만으로 몸통 과회전을 판정하던 비교는 제거했습니다. 개인의 몸통·골반·다리 움직임을 별도로 확인해야 합니다.
+- 생성 원본은 `scripts/breathing-visuals.py`이며 `python scripts/build-visuals.py` 실행에 포함됩니다. 동일 도식의 자세 설명과 드릴 설명을 함께 갱신합니다.
+
+참고 자료(확인: 2026-12-14):
+
+- U.S. Masters Swimming, [Freestyle Breathing](https://www.usms.org/fitness-and-training/guides/freestyle/breathing): 머리·척추 정렬을 유지하는 회전과 충분한 공기 확보.
+- U.S. Masters Swimming, [The 5 Best Freestyle Workouts — How to Breathe More Efficiently](https://www.usms.org/fitness-and-training/articles-and-videos/articles/the-5-best-freestyle-workouts): 고글은 속도·자세·호흡 방식에 따라 물속이나 수면 가까이에 있을 수 있음.
+- Scott Bay, *Swimming: Steps to Success*, [Single Stroke Breathing and Continuous Breathing](https://us.humankinetics.com/blogs/excerpt/single-stroke-breathing-and-continuous-breathing): 입이 공기에 닿는 호흡과 개인에 따라 달라지는 bow wave 및 trough.
+
 원래 드릴 문구와 33개 문제 자세를 보존하고, 다음 자료와 대조하여 새 도식의 방향·해석을 검토했습니다. 자료의 사진·도식은 복제하지 않았습니다.
 
 - U.S. Masters Swimming, [Freestyle Pull](https://www.usms.org/fitness-and-training/guides/freestyle/pull): 입수 폭·방향, 캐치의 준비와 뒤쪽 압력.
